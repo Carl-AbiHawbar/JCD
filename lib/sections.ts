@@ -84,8 +84,21 @@ export type CardGridSection = {
   metaStyle?: "badge";
   heading: string;
   subheading?: string;
-  cards: { title: string; body?: string; meta?: string; image: Img; href?: string }[];
+  cards: {
+    title: string;
+    body?: string;
+    meta?: string;
+    image: Img;
+    /** An inner page, or a full https:// address for coverage elsewhere. */
+    href?: string;
+    /** Where outside coverage appeared, e.g. the paper and the date. */
+    source?: string;
+  }[];
 };
+
+/** JCD's president interviewed by Addiyar on the "zombie drug" (Arabic). */
+const ADDIYAR_ZOMBIE_INTERVIEW =
+  "https://addiyar.com/article/2419514-%D9%87%D9%84-%D9%88%D8%B5%D9%84-%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A-%D8%A7%D9%84%D9%89-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%85%D8%A7-%D9%85%D8%AF%D9%89-%D8%A2%D8%AB%D8%A7%D8%B1%D9%87-%D9%88%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%A8%D8%A7%D8%AA%D9%87-%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83%D9%8A%D8%A9";
 
 export type StepsSection = {
   kind: "steps";
@@ -258,14 +271,21 @@ const AR: Section[] = [
     products: [],
   },
   {
-    // Labels from the brief; the items themselves are still to come from JCD.
+    // Labels from the brief; the first two items are still to come from JCD.
     kind: "cardGrid", id: "news", band: "mint", variant: "stacked",
     align: "start", titleTone: "dark", metaStyle: "badge",
     heading: "ابقَ على اطلاع",
     cards: [
       { meta: "مباشر", title: "تغطية مباشرة لنشاطاتنا", body: "قريبًا.", image: img("news-1", "مباشر") },
       { meta: "قريبًا...", title: "ما ينتظرنا قريبًا", body: "قريبًا.", image: img("news-2", "قريبًا") },
-      { meta: "المقابلات", title: "مقابلات وشهادات", body: "قريبًا.", image: img("news-3", "المقابلات") },
+      {
+        meta: "المقابلات",
+        title: "هل وصل «الزومبي» إلى لبنان؟ ما مدى آثاره واضطراباته السلوكيّة؟",
+        body: "رئيس الجمعية إيلي لحود: لا معطيات مؤكّدة على وصول «مخدّر الزومبي» إلى لبنان، والكريستال ميث هو مصدر القلق اليوم. ودعوة إلى خطة وطنية للوقاية والعلاج.",
+        source: "جريدة الديار · 28 تشرين الثاني 2026",
+        image: img("news-3", "مقابلة رئيس الجمعية مع جريدة الديار"),
+        href: ADDIYAR_ZOMBIE_INTERVIEW,
+      },
     ],
   },
 ];
@@ -353,7 +373,14 @@ const EN: Section[] = [
     cards: [
       { meta: "Live", title: "Live coverage of our activities", body: "Coming soon.", image: img("news-1", "Live") },
       { meta: "Coming soon…", title: "What's next", body: "Coming soon.", image: img("news-2", "Coming soon") },
-      { meta: "Interviews", title: "Interviews and testimonies", body: "Coming soon.", image: img("news-3", "Interviews") },
+      {
+        meta: "Interviews",
+        title: "Has the “zombie drug” reached Lebanon?",
+        body: "JCD president Elie Lahoud: there is no confirmed evidence the drug is in Lebanon, and crystal meth is today's real concern. He calls for a national plan for prevention and treatment.",
+        source: "Addiyar · 28 November 2026 · in Arabic",
+        image: img("news-3", "JCD's president interviewed by Addiyar"),
+        href: ADDIYAR_ZOMBIE_INTERVIEW,
+      },
     ],
   },
 ];

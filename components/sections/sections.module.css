@@ -360,6 +360,14 @@
   line-height: 1.85;
 }
 
+/* Where outside coverage appeared: the paper and the date. */
+.cardSource {
+  margin: 12px 0 0;
+  color: var(--teal);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
 /* A card that opens an inner page lifts on hover and keeps its own colours. */
 .cardLink {
   display: block;

@@ -198,7 +198,12 @@ function Feature({ section }: { section: FeatureSection }) {
   );
 }
 
-/** A card is a link when it leads somewhere, and a plain article otherwise. */
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/**
+ * A card is a link when it leads somewhere, and a plain article otherwise.
+ * Coverage on another site opens in a new tab, so the visitor keeps ours.
+ */
 function CardFrame({
   className,
   href,
@@ -208,12 +213,16 @@ function CardFrame({
   href?: string;
   children: React.ReactNode;
 }) {
-  return href ? (
-    <Link className={`${className} ${styles.cardLink}`} href={href}>
+  if (!href) return <article className={className}>{children}</article>;
+  const linkClass = `${className} ${styles.cardLink}`;
+  return isExternal(href) ? (
+    <a className={linkClass} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  ) : (
+    <Link className={linkClass} href={href}>
       {children}
     </Link>
-  ) : (
-    <article className={className}>{children}</article>
   );
 }
 
@@ -282,6 +291,14 @@ function CardGrid({ section }: { section: CardGridSection }) {
                     {card.title}
                   </h3>
                   {card.body && <p className={styles.cardText}>{card.body}</p>}
+                  {card.source && (
+                    <p className={styles.cardSource}>
+                      {card.source}
+                      {card.href && isExternal(card.href) && (
+                        <span aria-hidden="true"> ↗</span>
+                      )}
+                    </p>
+                  )}
                 </div>
               </CardFrame>
             ),
