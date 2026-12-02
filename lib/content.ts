@@ -156,12 +156,12 @@ export const heroInterval = 6000;
 export const helpBar = {
   ar: {
     heading: "خط المساعدة – متاح 24/7",
-    subheading: "لا تتردد في الاتصال بنا. الاستشارة مجانية وسرية.",
+    subheading: "مش عيب تطلب مساعدة",
     phone: jcdPhone,
   },
   en: {
     heading: "Helpline – available 24/7",
-    subheading: "Do not hesitate to call us. Consultations are free and confidential.",
+    subheading: "There's no shame in asking for help",
     phone: jcdPhone,
   },
 } as const;
@@ -172,7 +172,8 @@ export const helpBar = {
  * two places people come to.
  */
 const admissionPhone = "+961 81 336 883";
-const adminPhones = ["+961 9 638 241", "+961 9 638 141"] as const;
+const adminPhones = ["+961 9 638 241", "+961 9 638 141", "+961 9 638 242", "+961 9 917 177"] as const;
+const outpatientPhone = "+961 1 492 239";
 const email = "jcd@jcdlb.org";
 
 /**
@@ -182,8 +183,8 @@ const email = "jcd@jcdlb.org";
  */
 const mapsSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-const jouniehMap = mapsSearch("Jeunesse Contre la Drogue JCD Jounieh");
-const salloumeMap = mapsSearch("Jeunesse Contre la Drogue JCD Salloumi Bourj Hammoud");
+const adminMap = mapsSearch("Jeunesse Contre la Drogue JCD Haret Sakher");
+const outpatientMap = mapsSearch("Jeunesse Contre la Drogue JCD Salloumi Bourj Hammoud");
 
 export type ContactLine = { text: string; href?: string; ltr?: boolean };
 export type ContactCard = {
@@ -198,7 +199,7 @@ const footerAr: { heading: string; subheading: string; contacts: ContactCard[]; 
   contacts: [
     {
       icon: "whatsapp",
-      title: "خط مساعدة مفتوح 24/7",
+      title: "خط مساعدة 24/7",
       lines: [{ text: jcdPhone, href: whatsappHref(jcdPhone), ltr: true }],
     },
     {
@@ -212,6 +213,8 @@ const footerAr: { heading: string; subheading: string; contacts: ContactCard[]; 
       lines: [
         { text: "09/638241", href: telHref(adminPhones[0]), ltr: true },
         { text: "09/638141", href: telHref(adminPhones[1]), ltr: true },
+        { text: "09/638242", href: telHref(adminPhones[2]), ltr: true },
+        { text: "09/917177", href: telHref(adminPhones[3]), ltr: true },
         { text: "ص.ب. 2666 جونية، لبنان" },
         { text: email, href: `mailto:${email}`, ltr: true },
       ],
@@ -220,8 +223,9 @@ const footerAr: { heading: string; subheading: string; contacts: ContactCard[]; 
       icon: "pin",
       title: "مواقعنا",
       lines: [
-        { text: "مكتب جونية", href: jouniehMap },
-        { text: "مركز الصالومي", href: salloumeMap },
+        { text: "الإدارة العامة – حارة صخر", href: adminMap },
+        { text: "مركز العلاج الخارجي والمتابعة – برج حمّود – الصالومي", href: outpatientMap },
+        { text: "01/492239", href: telHref(outpatientPhone), ltr: true },
       ],
     },
   ],
@@ -234,7 +238,7 @@ const footerEn: typeof footerAr = {
   contacts: [
     {
       icon: "whatsapp",
-      title: "Helpline open 24/7",
+      title: "Helpline 24/7",
       lines: [{ text: jcdPhone, href: whatsappHref(jcdPhone), ltr: true }],
     },
     {
@@ -248,6 +252,8 @@ const footerEn: typeof footerAr = {
       lines: [
         { text: "09/638241", href: telHref(adminPhones[0]), ltr: true },
         { text: "09/638141", href: telHref(adminPhones[1]), ltr: true },
+        { text: "09/638242", href: telHref(adminPhones[2]), ltr: true },
+        { text: "09/917177", href: telHref(adminPhones[3]), ltr: true },
         { text: "P.O. Box 2666, Jounieh, Lebanon" },
         { text: email, href: `mailto:${email}`, ltr: true },
       ],
@@ -256,8 +262,9 @@ const footerEn: typeof footerAr = {
       icon: "pin",
       title: "Our locations",
       lines: [
-        { text: "Jounieh office", href: jouniehMap },
-        { text: "Salloume centre", href: salloumeMap },
+        { text: "General administration – Haret Sakher", href: adminMap },
+        { text: "Outpatient and follow-up centre – Bourj Hammoud – Salloumi", href: outpatientMap },
+        { text: "01/492239", href: telHref(outpatientPhone), ltr: true },
       ],
     },
   ],

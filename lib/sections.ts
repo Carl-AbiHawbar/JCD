@@ -257,7 +257,7 @@ const AR: Section[] = [
   },
   {
     kind: "donate", id: "donate", band: "dark",
-    heading: "ساهم في إنقاذ حياة",
+    heading: "تبرّعوا بمحبّتكم فتصل إلى قلوبنا شفاءً",
     subheading: "تبرعك يساعدنا في تقديم العلاج المجاني لمن لا يستطيع تحمّل تكاليفه.",
     amounts: ["$20", "$50", "$100", "$150", "$200"],
     cta: { label: "تبرَّع الآن", href: "#donate" },
@@ -353,7 +353,7 @@ const EN: Section[] = [
   },
   {
     kind: "donate", id: "donate", band: "dark",
-    heading: "Help save a life",
+    heading: "Give with love, and it reaches our hearts as healing",
     subheading: "Your donation helps us provide free treatment to those who cannot afford it.",
     amounts: ["$20", "$50", "$100", "$150", "$200"],
     cta: { label: "Donate now", href: "#donate" },
