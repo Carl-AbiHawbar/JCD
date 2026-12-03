@@ -172,22 +172,23 @@ export const helpBar = {
 
 /**
  * The contact band's four cards, as JCD laid them out: the 24/7 line (which
- * opens WhatsApp), the admission office, the general administration, and the
- * two places people come to.
+ * opens WhatsApp), the admission office with its three numbers, the general
+ * administration, and the two places people come to — links only, no numbers.
+ * 09/638241 is gone: JCD say that line no longer exists.
  */
-const admissionPhone = "+961 81 336 883";
-const adminPhones = ["+961 9 638 241", "+961 9 638 141", "+961 9 638 242", "+961 9 917 177"] as const;
-const outpatientPhone = "+961 1 492 239";
+const admissionPhones = ["+961 81 336 883", "+961 1 492 239", "+961 9 917 177"] as const;
+const adminPhones = ["+961 9 638 141", "+961 9 638 242"] as const;
 const email = "jcd@jcdlb.org";
 
 /**
- * Map searches rather than pinned coordinates, so a guessed pin can never send
- * someone to the wrong door. Swap in Google Maps share links once JCD sends
- * them.
+ * Each location opens Google Maps. Haret Sakher is the pin JCD sent for the
+ * admission office (33.999947, 35.647022). Bourj Hammoud is still a map search
+ * until JCD send its pin, so a guessed pin can never send someone to the
+ * wrong door.
  */
 const mapsSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-const adminMap = mapsSearch("Jeunesse Contre la Drogue JCD Haret Sakher");
+const adminMap = mapsSearch("33.999947,35.647022");
 const outpatientMap = mapsSearch("Jeunesse Contre la Drogue JCD Salloumi Bourj Hammoud");
 
 export type ContactLine = { text: string; href?: string; ltr?: boolean };
@@ -209,16 +210,18 @@ const footerAr: { heading: string; subheading: string; contacts: ContactCard[]; 
     {
       icon: "phone",
       title: "مكتب الدخول",
-      lines: [{ text: "81/336883", href: telHref(admissionPhone), ltr: true }],
+      lines: [
+        { text: "81/336883", href: telHref(admissionPhones[0]), ltr: true },
+        { text: "01/492239", href: telHref(admissionPhones[1]), ltr: true },
+        { text: "09/917177", href: telHref(admissionPhones[2]), ltr: true },
+      ],
     },
     {
       icon: "mail",
       title: "الإدارة العامة",
       lines: [
-        { text: "09/638241", href: telHref(adminPhones[0]), ltr: true },
-        { text: "09/638141", href: telHref(adminPhones[1]), ltr: true },
-        { text: "09/638242", href: telHref(adminPhones[2]), ltr: true },
-        { text: "09/917177", href: telHref(adminPhones[3]), ltr: true },
+        { text: "09/638141", href: telHref(adminPhones[0]), ltr: true },
+        { text: "09/638242", href: telHref(adminPhones[1]), ltr: true },
         { text: "ص.ب. 2666 جونية، لبنان" },
         { text: email, href: `mailto:${email}`, ltr: true },
       ],
@@ -229,7 +232,6 @@ const footerAr: { heading: string; subheading: string; contacts: ContactCard[]; 
       lines: [
         { text: "الإدارة العامة – حارة صخر", href: adminMap },
         { text: "مركز العلاج الخارجي والمتابعة – برج حمّود – الصالومي", href: outpatientMap },
-        { text: "01/492239", href: telHref(outpatientPhone), ltr: true },
       ],
     },
   ],
@@ -248,16 +250,18 @@ const footerEn: typeof footerAr = {
     {
       icon: "phone",
       title: "Admission office",
-      lines: [{ text: "81/336883", href: telHref(admissionPhone), ltr: true }],
+      lines: [
+        { text: "81/336883", href: telHref(admissionPhones[0]), ltr: true },
+        { text: "01/492239", href: telHref(admissionPhones[1]), ltr: true },
+        { text: "09/917177", href: telHref(admissionPhones[2]), ltr: true },
+      ],
     },
     {
       icon: "mail",
       title: "General administration",
       lines: [
-        { text: "09/638241", href: telHref(adminPhones[0]), ltr: true },
-        { text: "09/638141", href: telHref(adminPhones[1]), ltr: true },
-        { text: "09/638242", href: telHref(adminPhones[2]), ltr: true },
-        { text: "09/917177", href: telHref(adminPhones[3]), ltr: true },
+        { text: "09/638141", href: telHref(adminPhones[0]), ltr: true },
+        { text: "09/638242", href: telHref(adminPhones[1]), ltr: true },
         { text: "P.O. Box 2666, Jounieh, Lebanon" },
         { text: email, href: `mailto:${email}`, ltr: true },
       ],
@@ -268,7 +272,6 @@ const footerEn: typeof footerAr = {
       lines: [
         { text: "General administration – Haret Sakher", href: adminMap },
         { text: "Outpatient and follow-up centre – Bourj Hammoud – Salloumi", href: outpatientMap },
-        { text: "01/492239", href: telHref(outpatientPhone), ltr: true },
       ],
     },
   ],

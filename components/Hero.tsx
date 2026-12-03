@@ -95,10 +95,38 @@ export default function Hero({
     // element, and the new one starts paused.
   }, [index, reduceMotion, narrow]);
 
+  // Forward follows the reading direction: leftwards in Arabic, rightwards
+  // in English.
+  const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
+
   function onKeyDown(event: React.KeyboardEvent) {
-    // In RTL, ArrowLeft moves forward through the slides.
-    if (event.key === "ArrowLeft") go(index + 1);
-    if (event.key === "ArrowRight") go(index - 1);
+    const step = isRtl(event.currentTarget) ? 1 : -1;
+    if (event.key === "ArrowLeft") go(index + step);
+    if (event.key === "ArrowRight") go(index - step);
+  }
+
+  // A finger swipe across the hero turns the slide, as people on phones
+  // expect. Only a clearly sideways movement counts, so scrolling the page
+  // past the hero never turns it.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  function onTouchStart(event: React.TouchEvent) {
+    const t = event.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function onTouchEnd(event: React.TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || heroSlides.length < 2) return;
+    const t = event.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    // Pulling the slide back towards the start of the line brings in the
+    // next one, as in a book in that language.
+    const forward = isRtl(event.currentTarget) ? dx > 0 : dx < 0;
+    go(index + (forward ? 1 : -1));
   }
 
   const allArtwork = heroSlides.every((slide) => slide.video);
@@ -113,6 +141,8 @@ export default function Hero({
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {heroSlides.map((slide, i) => {
         const isArtwork = Boolean(slide.video);

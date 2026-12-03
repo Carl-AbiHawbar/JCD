@@ -230,7 +230,6 @@ const AR: Section[] = [
     // The brief asks for three photographs, each with the activity's name.
     kind: "cardGrid", id: "activities", band: "cream", variant: "stacked",
     align: "start", titleTone: "dark", heading: "نشاطاتنا",
-    subheading: "انضم إلينا في أنشطتنا المجتمعية والتوعوية",
     cards: [
       { title: "حفل العشاء الخيري", image: img("event-1", "حفل العشاء الخيري") },
       { title: "ماراثون الأمل", image: img("event-2", "ماراثون الأمل") },
@@ -318,7 +317,6 @@ const EN: Section[] = [
   {
     kind: "cardGrid", id: "activities", band: "cream", variant: "stacked",
     align: "start", titleTone: "dark", heading: "Our activities",
-    subheading: "Join us at our community and awareness activities",
     cards: [
       { title: "Charity dinner", image: img("event-1", "Charity dinner") },
       { title: "Marathon of Hope", image: img("event-2", "Marathon of Hope") },
