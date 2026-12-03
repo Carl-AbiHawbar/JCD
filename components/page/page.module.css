@@ -21,6 +21,11 @@
   margin: 0 auto;
 }
 
+/* A hero with no photograph, e.g. the blog's own page: the copy takes the row. */
+.heroSolo {
+  grid-template-columns: 1fr;
+}
+
 .heroCopy {
   min-width: 0;
 }

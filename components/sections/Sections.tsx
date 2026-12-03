@@ -304,6 +304,14 @@ function CardGrid({ section }: { section: CardGridSection }) {
             ),
           )}
         </div>
+
+        {section.more && (
+          <div className={styles.gridMore}>
+            <Link className={styles.teaserCta} href={section.more.href}>
+              {section.more.label}
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -214,15 +214,29 @@ export default function InnerPageView({
             <h2 className={styles.ctaHeading}>{cta.heading}</h2>
             {cta.body && <p className={styles.ctaBody}>{cta.body}</p>}
             <div className={styles.ctaActions}>
-              {cta.actions.map((action, i) => (
-                <Link
-                  className={i === 0 ? styles.ctaPrimary : styles.ctaSecondary}
-                  href={action.href}
-                  key={action.href}
-                >
-                  {action.label}
-                </Link>
-              ))}
+              {cta.actions.map((action, i) => {
+                const className = i === 0 ? styles.ctaPrimary : styles.ctaSecondary;
+                // Coverage on another site opens in a new tab.
+                return /^https?:\/\//.test(action.href) ? (
+                  <a
+                    className={className}
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={action.href}
+                  >
+                    {/* One child, so the button's grid keeps the arrow on the label's line. */}
+                    <span>
+                      {action.label}
+                      <span aria-hidden="true"> ↗</span>
+                    </span>
+                  </a>
+                ) : (
+                  <Link className={className} href={action.href} key={action.href}>
+                    {action.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
