@@ -181,15 +181,15 @@ const adminPhones = ["+961 9 638 141", "+961 9 638 242"] as const;
 const email = "jcd@jcdlb.org";
 
 /**
- * Each location opens Google Maps. Haret Sakher is the pin JCD sent for the
- * admission office (33.999947, 35.647022). Bourj Hammoud is still a map search
- * until JCD send its pin, so a guessed pin can never send someone to the
- * wrong door.
+ * Each location opens Google Maps at the pin JCD sent: Haret Sakher, where
+ * the admission office is (33.999947, 35.647022), and the Salloumi centre in
+ * Bourj Hammoud (33.883099, 35.543339). JCD sent the Salloumi pin as a stand-in
+ * until they have the exact one; swap it in here when it comes.
  */
 const mapsSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 const adminMap = mapsSearch("33.999947,35.647022");
-const outpatientMap = mapsSearch("Jeunesse Contre la Drogue JCD Salloumi Bourj Hammoud");
+const outpatientMap = mapsSearch("33.883099,35.543339");
 
 export type ContactLine = { text: string; href?: string; ltr?: boolean };
 export type ContactCard = {
