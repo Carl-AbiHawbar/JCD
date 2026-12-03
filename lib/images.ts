@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n";
+
 export type Img = { src: string; alt: string } | null;
 
 /**
@@ -39,18 +41,41 @@ export type Logo = { src: string; alt: string; width: number; height: number };
  * The committees' logos, in public/logos, cut from the files JCD sent onto a
  * transparent ground so they sit on any band colour. They stand in for the
  * green "MCD" and "JCD Club" headings wherever a committee is introduced.
+ *
+ * MCD has a logo in each language: "أمّهات ضدّ المخدّرات" on the Arabic site,
+ * "mères contre la drogue" on the English one. The JCD Club logo is the same
+ * in both.
  */
-export const LOGOS: Record<Committee, Logo> = {
+const LOGOS: Record<Committee, Record<Locale, Logo>> = {
   mcd: {
-    src: "/logos/mcd.png",
-    alt: "MCD — Mères Contre la Drogue",
-    width: 390,
-    height: 149,
+    ar: {
+      src: "/logos/mcd-ar.png",
+      alt: "MCD — أمّهات ضدّ المخدّرات",
+      width: 1050,
+      height: 297,
+    },
+    en: {
+      src: "/logos/mcd.png",
+      alt: "MCD — Mères Contre la Drogue",
+      width: 390,
+      height: 149,
+    },
   },
   club: {
-    src: "/logos/jcd-club.png",
-    alt: "JCD Club",
-    width: 1105,
-    height: 340,
+    ar: {
+      src: "/logos/jcd-club.png",
+      alt: "JCD Club",
+      width: 1105,
+      height: 340,
+    },
+    en: {
+      src: "/logos/jcd-club.png",
+      alt: "JCD Club",
+      width: 1105,
+      height: 340,
+    },
   },
 };
+
+export const committeeLogo = (committee: Committee, locale: Locale): Logo =>
+  LOGOS[committee][locale];

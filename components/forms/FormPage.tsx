@@ -31,7 +31,7 @@ export default function FormPage({
           <Crumbs trail={trail} />
           <header className={styles.intro}>
             <div className={styles.logo}>
-              <CommitteeLogo committee={committee} />
+              <CommitteeLogo committee={committee} locale={locale} />
             </div>
             <p className={styles.eyebrow}>{schema.eyebrow}</p>
             <h1 className={styles.title}>{schema.title}</h1>

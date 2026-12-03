@@ -67,65 +67,17 @@
   text-align: center;
 }
 
-/* JCD's logo in its own colours (black ink, brand red) on the grey bar.
-   Mark, divider, name — left to right in both languages, as in the logo —
-   with the tagline underneath. */
+/* JCD's logo artwork, in its own colours (black ink, brand red), on the
+   grey bar. */
 .brand {
-  direction: ltr;
   display: flex;
   align-items: center;
-  color: #111;
 }
 
 .lockup {
   display: block;
   width: auto;
   height: 58px;
-}
-
-.lockupAr {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-}
-
-.lockupRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.mark {
-  display: block;
-  width: auto;
-  height: 40px;
-}
-
-.wordmark {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-left: 10px;
-  border-left: 2px solid #333;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.08;
-  white-space: nowrap;
-}
-
-/* The red line of the logo, sampled from JCD's artwork. */
-.wordmarkRed {
-  color: #e0242a;
-}
-
-.lockupTagline {
-  color: #222;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.1;
-  text-align: center;
-  white-space: nowrap;
 }
 
 /* --- nav (visually right) ------------------------------------------- */
@@ -169,23 +121,6 @@
 @media (max-width: 860px) {
   .lockup {
     height: 48px;
-  }
-
-  .lockupRow {
-    gap: 8px;
-  }
-
-  .mark {
-    height: 34px;
-  }
-
-  .wordmark {
-    padding-left: 8px;
-    font-size: 11.5px;
-  }
-
-  .lockupTagline {
-    font-size: 10px;
   }
 
   /* The inline list gives way to the disclosure menu in MobileNav. */

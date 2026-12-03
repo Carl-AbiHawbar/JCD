@@ -68,7 +68,7 @@ export function Rich({ text }: { text: string }) {
   );
 }
 
-function Teaser({ section }: { section: TeaserSection }) {
+function Teaser({ section, locale }: { section: TeaserSection; locale: Locale }) {
   const left = section.imageSide === "left";
   return (
     <section id={section.id} className={BAND[section.band]}>
@@ -90,7 +90,7 @@ function Teaser({ section }: { section: TeaserSection }) {
             )}
             {section.committee ? (
               <h2 className={styles.teaserLogo}>
-                <CommitteeLogo committee={section.committee} />
+                <CommitteeLogo committee={section.committee} locale={locale} />
               </h2>
             ) : (
               <h2 className={styles.teaserHeading}>{section.heading}</h2>
@@ -496,7 +496,7 @@ export default function Sections({
       {sections.map((section) => {
         switch (section.kind) {
           case "teaser":
-            return <Teaser key={section.id} section={section} />;
+            return <Teaser key={section.id} section={section} locale={locale} />;
           case "achievements":
             return <Achievements key={section.id} section={section} />;
           case "split":

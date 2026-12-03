@@ -183,7 +183,7 @@ export default function InnerPageView({
             )}
             {page.committee ? (
               <h1 className={styles.logoTitle}>
-                <CommitteeLogo committee={page.committee} />
+                <CommitteeLogo committee={page.committee} locale={locale} />
               </h1>
             ) : (
               <h1 className={styles.title}>{page.title}</h1>
