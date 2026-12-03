@@ -37,15 +37,12 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           label={languageToggle}
           next={locale === "ar" ? "en" : "ar"}
         />
-        {/* Each language gets JCD's own logo artwork, black with the red
-            kept, straight on the grey bar, as JCD asked.
+        {/* Each language gets JCD's own logo artwork, cut from the files JCD
+            sent onto a transparent ground, black with the red kept, straight
+            on the grey bar, as JCD asked.
 
-            English: JCD's "jeunesse contre la drogue" artwork.
-            Arabic: JCD's Arabic artwork — the one the site first had, drawn
-            on this same grey — with its inks lifted off the grey and given
-            back their true black and jCD red, and the jCD mark taken from
-            JCD's full-size file so it is crisp. The lettering is JCD's own,
-            untouched. */}
+            English: "jCD | jeunesse contre la drogue".
+            Arabic: "jCD | الشبيبة لمكافحة المخدّرات". */}
         <a className={styles.brand} href={brand.href} aria-label={brand.alt}>
           <Image
             className={styles.lockup}
