@@ -1,5 +1,5 @@
 import type { Locale } from "./i18n";
-import { img, type Img } from "./images";
+import type { Img } from "./images";
 import type { Block, InnerPage } from "./pages";
 
 /**
@@ -29,6 +29,9 @@ export type Post = {
 const ADDIYAR_ZOMBIE_INTERVIEW =
   "https://addiyar.com/article/2419514-%D9%87%D9%84-%D9%88%D8%B5%D9%84-%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A-%D8%A7%D9%84%D9%89-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%85%D8%A7-%D9%85%D8%AF%D9%89-%D8%A2%D8%AB%D8%A7%D8%B1%D9%87-%D9%88%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%A8%D8%A7%D8%AA%D9%87-%D8%A7%D9%84%D8%B3%D9%84%D9%88%D9%83%D9%8A%D8%A9";
 
+/** The photograph Addiyar published with the interview, in public/blog. */
+const ZOMBIE_INTERVIEW_PHOTO = "/blog/zombie-drug-lebanon.jpg";
+
 const AR: Post[] = [
   {
     slug: "zombie-drug-lebanon",
@@ -38,7 +41,10 @@ const AR: Post[] = [
     title: "هل وصل «مخدّر الزومبي» إلى لبنان؟",
     summary:
       "في مقابلة مع جريدة الديار، يؤكّد رئيس الجمعية إيلي لحود أن لا معطيات مؤكّدة على وصول «مخدّر الزومبي» إلى لبنان، ويحذّر من انتشار الكريستال ميث في أعمار مبكرة، ويدعو إلى خطة وطنية للوقاية والعلاج.",
-    image: img("news-3", "مقابلة رئيس الجمعية مع جريدة الديار"),
+    image: {
+      src: ZOMBIE_INTERVIEW_PHOTO,
+      alt: "رئيس الجمعية إيلي لحود، في الصورة المنشورة مع المقابلة في جريدة الديار",
+    },
     source: { name: "جريدة الديار", url: ADDIYAR_ZOMBIE_INTERVIEW },
     blocks: [
       {
@@ -93,7 +99,10 @@ const EN: Post[] = [
     title: "Has the “zombie drug” reached Lebanon?",
     summary:
       "Speaking to Addiyar, JCD president Elie Lahoud says there is no confirmed evidence the “zombie drug” is in Lebanon, warns that crystal meth is reaching ever younger users, and calls for a national plan for prevention and treatment.",
-    image: img("news-3", "JCD's president interviewed by Addiyar"),
+    image: {
+      src: ZOMBIE_INTERVIEW_PHOTO,
+      alt: "JCD president Elie Lahoud, in the photo published with the Addiyar interview",
+    },
     source: { name: "Addiyar", url: ADDIYAR_ZOMBIE_INTERVIEW, note: "in Arabic" },
     blocks: [
       {
