@@ -176,7 +176,11 @@ export default function InnerPageView({
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <Crumbs trail={trail} />
-            {page.eyebrow && <p className={styles.eyebrow}>{page.eyebrow}</p>}
+            {page.eyebrow && (
+              <p className={page.committee ? styles.committeeName : styles.eyebrow}>
+                {page.eyebrow}
+              </p>
+            )}
             {page.committee ? (
               <h1 className={styles.logoTitle}>
                 <CommitteeLogo committee={page.committee} />

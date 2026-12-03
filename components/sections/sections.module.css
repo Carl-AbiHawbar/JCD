@@ -173,14 +173,24 @@
   line-height: 1.35;
 }
 
+/* A committee's name (أمّهات ضدّ المخدّرات, أندية الشبيبة) leads, large;
+   JCD asked for it bigger and the logo under it smaller. */
+.committeeName {
+  margin: 0 0 12px;
+  color: var(--teal);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 /* A committee's logo in place of the heading text. */
 .teaserLogo {
-  margin: 6px 0 18px;
+  margin: 4px 0 18px;
 }
 
 .teaserLogo img {
   display: block;
-  width: min(300px, 100%);
+  width: min(190px, 60%);
   height: auto;
 }
 

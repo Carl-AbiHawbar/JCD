@@ -83,7 +83,10 @@ function Teaser({ section }: { section: TeaserSection }) {
 
           <div className={left ? styles.copyRight : styles.copyLeft}>
             {section.eyebrow && (
-              <p className={styles.eyebrow}>{section.eyebrow}</p>
+              // A committee's name leads, set larger than its logo below it.
+              <p className={section.committee ? styles.committeeName : styles.eyebrow}>
+                {section.eyebrow}
+              </p>
             )}
             {section.committee ? (
               <h2 className={styles.teaserLogo}>
@@ -361,8 +364,10 @@ function Donate({
       </div>
 
       <div className={`${styles.inner} ${styles.donateInner}`}>
-        <Heading text={section.heading} />
-        <p className={styles.subheading}>{section.subheading}</p>
+        <Heading text={section.heading} gap={!section.subheading} />
+        {section.subheading && (
+          <p className={styles.subheading}>{section.subheading}</p>
+        )}
 
         <DonateForm
           amounts={section.amounts}

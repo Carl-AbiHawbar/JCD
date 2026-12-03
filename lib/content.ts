@@ -116,12 +116,14 @@ export const heroSlides = {
   ],
   en: [
     {
-      image: "/hero-anniversary.jpg",
+      // The same banner with its wording in English, set by us from JCD's
+      // Arabic slogan on the banner's own paper ground.
+      image: "/hero-anniversary-en.jpg",
       imageAlt:
-        "Together for a pioneering, aware and promising youth — 33 years of experience and giving",
-      video: "/hero-anniversary.mp4",
-      videoNarrow: "/hero-anniversary-mobile.mp4",
-      imageNarrow: "/hero-anniversary-mobile.jpg",
+        "Together for a youth pioneering, aware and promising a better future — 33 years of experience and giving",
+      video: "/hero-anniversary-en.mp4",
+      videoNarrow: "/hero-anniversary-en-mobile.mp4",
+      imageNarrow: "/hero-anniversary-en-mobile.jpg",
       holdMs: 9000,
     },
     {

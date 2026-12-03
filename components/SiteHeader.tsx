@@ -2,8 +2,8 @@ import Image from "next/image";
 
 import { contentFor, shopEnabled } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
-import lockupEn from "@/public/logos/jcd-fr-white.png";
-import mark from "@/public/logos/jcd-mark-white.png";
+import lockupEn from "@/public/logos/jcd-fr.png";
+import mark from "@/public/logos/jcd-mark.png";
 import AccountLink from "./AccountLink";
 import CartLink from "./CartLink";
 import LanguageToggle from "./LanguageToggle";
@@ -37,26 +37,32 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           label={languageToggle}
           next={locale === "ar" ? "en" : "ar"}
         />
-        {/* Each language gets JCD's own lockup, reversed for the grey bar
-            (black ink turned white, the red kept) and without its tagline
-            line, which is too small to read at header size.
+        {/* Each language gets JCD's own logo in its own colours — black ink,
+            the red kept, the tagline underneath — straight on the grey bar,
+            as JCD asked.
 
             English: JCD's "jeunesse contre la drogue" artwork.
-            Arabic: the jCD mark from JCD's artwork beside the name set as
-            real text — the only Arabic logo file was a small image with its
-            grey ground baked in, too soft to enlarge. */}
+            Arabic: the jCD mark from JCD's artwork beside the name and
+            tagline set as real text, "لمكافحة" in the brand red — the only
+            Arabic logo file was a small image with its grey ground baked in,
+            too soft to enlarge. */}
         <a className={styles.brand} href={brand.href} aria-label={brand.alt}>
           {locale === "en" ? (
-            <Image className={styles.lockup} src={lockupEn} alt="" sizes="170px" priority />
+            <Image className={styles.lockup} src={lockupEn} alt="" sizes="200px" priority />
           ) : (
-            <>
-              <Image className={styles.mark} src={mark} alt="" sizes="80px" priority />
-              <span className={styles.wordmark} lang="ar" dir="rtl" aria-hidden="true">
-                <span>الشبيبة</span>
-                <span>لمكافحة</span>
-                <span>المخدّرات</span>
+            <span className={styles.lockupAr} lang="ar" aria-hidden="true">
+              <span className={styles.lockupRow}>
+                <Image className={styles.mark} src={mark} alt="" sizes="80px" priority />
+                <span className={styles.wordmark} dir="rtl">
+                  <span>الشبيبة</span>
+                  <span className={styles.wordmarkRed}>لمكافحة</span>
+                  <span>المخدّرات</span>
+                </span>
               </span>
-            </>
+              <span className={styles.lockupTagline} dir="rtl">
+                للوقاية وإعادة التأهيل
+              </span>
+            </span>
           )}
         </a>
       </div>

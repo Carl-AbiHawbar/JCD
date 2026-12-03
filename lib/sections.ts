@@ -113,7 +113,7 @@ export type DonateSection = {
   id: string;
   band: Band;
   heading: string;
-  subheading: string;
+  subheading?: string;
   amounts: string[];
   cta: { label: string; href: string };
   image: Img;
@@ -206,7 +206,6 @@ const AR: Section[] = [
   {
     kind: "cardGrid", id: "programmes", band: "dark", variant: "overlay",
     align: "center", titleTone: "dark", heading: "برامجنا",
-    subheading: "برامج متنوعة تلبي مختلف الاحتياجات في مسيرة التعافي",
     cards: programmeCards("ar"),
   },
   {
@@ -257,7 +256,6 @@ const AR: Section[] = [
   {
     kind: "donate", id: "donate", band: "dark",
     heading: "تبرّعوا بمحبّتكم فتصل إلى قلوبنا شفاءً",
-    subheading: "تبرعك يساعدنا في تقديم العلاج المجاني لمن لا يستطيع تحمّل تكاليفه.",
     amounts: ["$20", "$50", "$100", "$150", "$200"],
     cta: { label: "تبرَّع الآن", href: "#donate" },
     image: img("donate", "ساهم في إنقاذ حياة"),
@@ -297,12 +295,11 @@ const EN: Section[] = [
   {
     kind: "cardGrid", id: "programmes", band: "dark", variant: "overlay",
     align: "center", titleTone: "dark", heading: "Our programmes",
-    subheading: "A range of programmes meeting different needs along the road to recovery",
     cards: programmeCards("en"),
   },
   {
     kind: "achievements", id: "achievements", band: "sand",
-    image: { src: "/sections/anniversary-33.png", alt: "33 years of experience and giving" },
+    image: { src: "/sections/anniversary-33-en.png", alt: "33 years of experience and giving" },
     heading: "Our achievements",
     since: "Since 4 February 1994",
     body: [
@@ -347,7 +344,6 @@ const EN: Section[] = [
   {
     kind: "donate", id: "donate", band: "dark",
     heading: "Give with love, and it reaches our hearts as healing",
-    subheading: "Your donation helps us provide free treatment to those who cannot afford it.",
     amounts: ["$20", "$50", "$100", "$150", "$200"],
     cta: { label: "Donate now", href: "#donate" },
     image: img("donate", "Help save a life"),
