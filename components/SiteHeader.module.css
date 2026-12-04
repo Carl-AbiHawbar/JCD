@@ -88,7 +88,9 @@
   direction: ltr;
   display: flex;
   align-items: center;
-  gap: 33px;
+  /* JCD asked for bigger words, not a wider spread: the type is larger and
+     the gaps tighter than the mockup's 13px with 33px between. */
+  gap: 24px;
 }
 
 /* No letter-spacing on Arabic anywhere in this project: browsers correctly
@@ -98,8 +100,8 @@
 .navLink {
   display: block;
   color: var(--on-dark);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -109,12 +111,22 @@
   }
 
   .navList {
-    gap: 22px;
+    gap: 18px;
   }
 
   .navLink {
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 15px;
+  }
+}
+
+/* Small laptops and tablets in landscape: still on one line beside the logo. */
+@media (max-width: 1024px) {
+  .navList {
+    gap: 14px;
+  }
+
+  .navLink {
+    font-size: 14px;
   }
 }
 
